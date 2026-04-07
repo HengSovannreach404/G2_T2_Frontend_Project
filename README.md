@@ -1,16 +1,97 @@
-# React + Vite
+# Run Top-Up
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React + Vite frontend for a game top-up and recharge platform, featuring a customer-facing storefront and an admin dashboard.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project includes:
 
-## React Compiler
+- A responsive public storefront with home, about, product, contact, register, and login pages.
+- An admin dashboard with analytics, user and transaction summaries, game management, and notifications.
+- Client-side navigation powered by React Router DOM.
+- Tailwind CSS styling and reusable UI components.
+- Local mock storage for dashboard data and transaction state.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+### Frontend
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Landing page with instant top-up messaging and call-to-action.
+- Product page to browse available game top-up services.
+- Contact form and company information.
+- Register and login screens for customer authentication flow.
+
+### Admin Dashboard
+
+- Overview dashboard with KPI cards and recent transaction list.
+- Users view with top user summaries.
+- Transactions view for monitoring payment history.
+- Games management area for top-up offerings.
+- Notifications management for admin alerts.
+- Protected admin routing via `ProtectedRoute`.
+
+## Tech Stack
+
+- React 19
+- Vite 4 / Vite 8
+- React Router DOM 7
+- Tailwind CSS 4
+- Lucide React icons
+- Recharts for data visualization
+- html2canvas
+- ESLint with React hooks support
+
+## Project Structure
+
+- `src/App.jsx` — application routes and layout composition
+- `src/main.jsx` — app entry point
+- `src/layouts/FrontendLayout.jsx` — public page wrapper with navigation
+- `src/layouts/AdminLayout.jsx` — admin dashboard wrapper with sidebar
+- `src/pages/frontend/` — public-facing pages
+- `src/pages/admin/` — dashboard pages
+- `src/components/` — reusable UI building blocks
+- `src/data/storage.js` — mock localStorage data provider
+- `src/context/NotificationsContext.jsx` — toast and notification state
+
+## Getting Started
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run in development mode
+
+```bash
+npm run dev
+```
+
+Open the local Vite URL shown in the terminal.
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+### Lint the project
+
+```bash
+npm run lint
+```
+
+## Notes
+
+- Admin dashboard data is seeded from `src/data/storage.js` and persisted in browser `localStorage`.
+- This is a frontend-only implementation with mock storage; backend integration will require API endpoints and authentication.
+
+## License
+
+This project is currently private and configured as a local frontend prototype.
